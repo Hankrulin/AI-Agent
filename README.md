@@ -53,6 +53,17 @@ Design choices:
 
 Handles duplicates, expired postings and login-walled pages (row is kept and flagged rather than dropped).
 
+## Screenshots
+
+**Labeled inbox in Gmail** (after running the classifier)
+
+![Gmail inbox with labels](docs/images/Email%20webpage.png)
+
+**Label sidebar** (Work, Social, Promotions, Visa, Salary Payslip)
+
+![Gmail label sidebar](docs/images/Label%20of%20the%20email.png)
+
+
 ## Validation status
 
 - **Classifier**: tested on a live inbox. 24 threads were labeled across four categories, and the results were reviewed and approved.
@@ -65,8 +76,8 @@ Requires Claude with the Gmail connector enabled. The job analyzer also needs a 
 1. Download the `.skill` files from [`dist/`](dist/).
 2. Open each file in Claude and choose **Save skill**.
 3. Try prompts such as:
-   - "Label my recent emails"
-   - "Compile the job postings in my Work label into a spreadsheet"
+   - "整理我的信箱" / "Label my recent emails"
+   - "整理 Work 信件裡的職缺" / "Compile the job postings in my Work label into a spreadsheet"
 
 For a daily run, schedule a task that invokes `gmail-inbox-classifier`.
 
@@ -78,6 +89,7 @@ gmail-ai-skills/
 ├── skills/
 │   ├── gmail-inbox-classifier/SKILL.md
 │   └── job-opportunity-analyzer/SKILL.md
+├── docs/images/              # screenshots used in this README
 └── dist/                     # packaged, installable .skill files
 ```
 
@@ -94,4 +106,3 @@ The skills contain no personal data or credentials. They run inside the user's o
 - End-to-end test and refine the job analyzer
 - Add a de-duplication log across daily runs
 - Optional digest summary of newly labeled mail
-
